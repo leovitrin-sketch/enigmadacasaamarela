@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kingston Stretch</title>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            margin: 0; padding: 0;
+            height: 100%; overflow: hidden;
+            background: #111; color: #0f0;
+            font-family: monospace; text-align: center;
+            touch-action: none;
+            user-select: none; -webkit-user-select: none;
+        }
+        body {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 4px; gap: 4px;
+        }
+        .hint { font-size: 9px; color: #888; margin: 0; }
+        canvas { border: 2px solid #0f0; background: #000; display: block; }
+        #status { font-size: 11px; color: #aaa; min-height: 14px; padding: 0 6px; }
+        #status.win { color: #0f0; font-weight: bold; }
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 44px);
+            grid-template-rows: repeat(3, 44px);
+            gap: 4px;
+        }
+        .btn {
+            background: #222; color: #0f0;
+            border: 2px solid #0f0; border-radius: 9px;
+            font-size: 17px; display: flex;
+            align-items: center; justify-content: center;
+            cursor: pointer; touch-action: manipulation;
+        }
+        .btn:active { background: #0f0; color: #000; }
+        .btn.up    { grid-column: 2; grid-row: 1; }
+        .btn.left  { grid-column: 1; grid-row: 2; }
+        .btn.right { grid-column: 3; grid-row: 2; }
+        .btn.down  { grid-column: 2; grid-row: 3; }
+        .btn.reset { grid-column: 1; grid-row: 3; font-size: 13px; }
+        .moves { grid-column: 3; grid-row: 3; font-size: 9px; color: #888;
+                 display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <p class="hint">Labirinto real com loops. Boa sorte.</p>
+    <canvas id="mazeCanvas"></canvas>
+    <div id="status">Procurando...</div>
+    <div class="controls">
+        <div class="btn up"    data-dir="up">▲</div>
+        <div class="btn left"  data-dir="left">◀</div>
+        <div class="btn right" data-dir="right">▶</div>
+        <div class="btn down"  data-dir="down">▼</div>
+        <div class="btn reset" id="resetBtn">↻</div>
+        <div class="moves" id="moves">0</div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('mazeCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusEl = document.getElementById('status');
+        const movesEl = document.getElementById('moves');
+
+        const N = 17;
+        const W = 2 * N + 1;
+        const grid = Array.from({ length: W }, () => Array(W).fill(1));
+
+        let seed = 20260317;
+        function rand() {
+            seed = (seed * 1664525 + 1013904223) >>> 0;
+            return seed / 4294967296;
+        }
+
+        (function carve() {
+            const stack = [[1, 1]];
+            grid[1][1] = 0;
+            const dirs = [[0,-2],[0,2],[-2,0],[2,0]];
+            while (stack.length) {
+                const [x, y] = stack[stack.length - 1];
+                const options = [];
+                for (const [dx, dy] of dirs) {
+                    const nx = x + dx, ny = y + dy;
+                    if (nx > 0 && nx < W - 1 && ny > 0 && ny < W - 1 && grid[ny][nx] === 1) {
+                        options.push([nx, ny, dx, dy]);
+                    }
+                }
+                if (options.length === 0) { stack.pop(); continue; }
+                const [nx, ny, dx, dy] = options[Math.floor(rand() * options.length)];
+                grid[y + dy / 2][x + dx / 2] = 0;
+                grid[ny][nx] = 0;
+                stack.push([nx, ny]);
+            }
+        })();
+
+        (function braid() {
+            for (let y = 1; y < W - 1; y += 2) {
+                for (let x = 1; x < W - 1; x += 2) {
+                    let opens = 0;
+                    const closed = [];
+                    for (const [dx, dy] of [[0,-2],[0,2],[-2,0],[2,0]]) {
+                        const nx = x + dx, ny = y + dy;
+                        if (nx > 0 && nx < W - 1 && ny > 0 && ny < W - 1) {
+                            if (grid[y + dy / 2][x + dx / 2] === 0) opens++;
+                            else closed.push([x + dx / 2, y + dy / 2]);
+                        }
+                    }
+                    if (opens === 1 && closed.length && rand() < 0.45) {
+                        const [wx, wy] = closed[Math.floor(rand() * closed.length)];
+                        grid[wy][wx] = 0;
+                    }
+                }
+            }
+        })();
+
+        const START = { x: 1, y: 1 };
+        const GOAL  = { x: W - 2, y: W - 2 };
+        const player = { x: START.x, y: START.y };
+        const visited = Array.from({ length: W }, () => Array(W).fill(false));
+        visited[START.y][START.x] = true;
+        let won = false;
+        let moves = 0;
+
+        function resizeCanvas() {
+            const reserved = 200;
+            const maxW = window.innerWidth - 16;
+            const maxH = window.innerHeight - reserved;
+            const size = Math.max(Math.min(maxW, maxH, 480), 260);
+            canvas.style.width  = size + 'px';
+            canvas.style.height = size + 'px';
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width  = size * dpr;
+            canvas.height = size * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawMaze();
+        }
+
+        function drawMaze() {
+            const size = parseInt(canvas.style.width, 10);
+            const cell = size / W;
+
+            for (let y = 0; y < W; y++) {
+                for (let x = 0; x < W; x++) {
+                    if (grid[y][x] === 1) {
+                        ctx.fillStyle = '#2a2a2a';
+                    } else if (visited[y][x]) {
+                        ctx.fillStyle = '#0a2a0a';
+                    } else {
+                        ctx.fillStyle = '#000';
+                    }
+                    ctx.fillRect(x * cell, y * cell, cell, cell);
+                }
+            }
+
+            ctx.fillStyle = '#0f0';
+            ctx.font = `bold ${cell * 1.4}px monospace`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('X', GOAL.x * cell + cell / 2, GOAL.y * cell + cell / 2);
+
+            ctx.fillStyle = '#ff0';
+            ctx.beginPath();
+            ctx.arc(player.x * cell + cell / 2,
+                    player.y * cell + cell / 2,
+                    Math.max(cell / 2.6, 2.5), 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function move(dx, dy) {
+            if (won) return;
+            const nx = player.x + dx, ny = player.y + dy;
+            if (nx >= 0 && nx < W && ny >= 0 && ny < W && grid[ny][nx] === 0) {
+                player.x = nx;
+                player.y = ny;
+                if (!visited[ny][nx]) visited[ny][nx] = true;
+                moves++;
+                movesEl.textContent = moves + ' 👣';
+            }
+            drawMaze();
+
+            if (player.x === GOAL.x && player.y === GOAL.y) {
+                won = true;
+                statusEl.innerHTML = "<b>34°03'17.1\"N 118°13'33.3\"W</b>";
+                statusEl.classList.add('win');
+            }
+        }
+
+        function reset() {
+            player.x = START.x;
+            player.y = START.y;
+            for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) visited[y][x] = false;
+            visited[START.y][START.x] = true;
+            won = false;
+            moves = 0;
+            movesEl.textContent = '0 👣';
+            statusEl.classList.remove('win');
+            statusEl.textContent = 'Procurando...';
+            drawMaze();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            const k = e.key;
+            if (k === 'ArrowUp')    { move(0, -1); e.preventDefault(); }
+            if (k === 'ArrowDown')  { move(0,  1); e.preventDefault(); }
+            if (k === 'ArrowLeft')  { move(-1, 0); e.preventDefault(); }
+            if (k === 'ArrowRight') { move( 1, 0); e.preventDefault(); }
+        });
+
+        document.querySelectorAll('.btn[data-dir]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const d = btn.dataset.dir;
+                if (d === 'up')    move(0, -1);
+                if (d === 'down')  move(0,  1);
+                if (d === 'left')  move(-1, 0);
+                if (d === 'right') move( 1, 0);
+            });
+        });
+        document.getElementById('resetBtn').addEventListener('click', reset);
+
+        let sx = 0, sy = 0;
+        canvas.addEventListener('touchstart', (e) => {
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+        }, { passive: true });
+        canvas.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            const ax = Math.abs(dx), ay = Math.abs(dy);
+            if (Math.max(ax, ay) < 12) return;
+            if (ax > ay) move(dx > 0 ? 1 : -1, 0);
+            else         move(0, dy > 0 ? 1 : -1);
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('gesturestart', (e) => e.preventDefault());
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 100));
+
+        resizeCanvas();
+    </script>
+</body>
+</html>

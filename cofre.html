@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COFRE — ACESSO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#bdbdbd;color:#000;font-family:"Times New Roman",serif;text-align:center;padding:10px}.frame{width:min(700px,98vw);margin:12px auto;padding:8px;border:8px ridge #ddd;background:#e6e6e6}.banner{padding:7px;background:#000080;color:#fff;border:3px outset #ccc}.banner h1{font-size:28px;margin:4px}.blink{color:#d00;font-weight:bold;text-decoration:blink}fieldset{margin:14px auto;padding:16px;border:3px groove #888;max-width:500px;background:#f5f5f5}input,button{font:18px "Courier New",monospace;padding:8px;border:3px inset #aaa}button{background:#ddd;border-style:outset;cursor:pointer}#clue{min-height:24px;color:#800000;font-weight:bold}.hidden{display:none}.present-stage{position:relative;width:min(96vw,1024px);margin:12px auto}.present-stage img{display:block;width:100%;height:auto;border:4px ridge #bbb}.gift-link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.gift-link.active{pointer-events:auto}.gift-link polygon{fill:#fff;fill-opacity:0;pointer-events:all;cursor:pointer}.footer{font-size:13px;color:#333;border-top:2px groove #aaa;padding-top:8px}
+</style></head>
+<body><main id="panel" class="frame"><header class="banner"><div>★ CASA AMARELA BBS ★</div><h1>COFRE — ACESSO RESTRITO</h1><div>ARQUIVO LOCAL / TERMINAL 1993</div></header><p><marquee>Somente pessoal autorizado pode continuar. Digite a combinação do cadeado.</marquee></p><fieldset><legend>Senha do cofre</legend><form id="gate"><input id="code" type="password" inputmode="numeric" maxlength="3" aria-label="Senha do cofre" autofocus><button>ENTRAR</button></form><p id="clue" aria-live="polite"></p></fieldset><p class="blink">*** ACESSO MONITORADO ***</p><div class="footer">Melhor visualizado em 800 × 600 · Netscape Navigator 1.0 · <u>Voltar</u></div></main>
+<section id="secret" class="hidden"><div class="banner"><h1>ARQUIVO RECUPERADO</h1></div><div class="present-stage"><img src="./presente-fase6.jpg" alt="Desenho misterioso apontando para um presente"><svg id="gift" class="gift-link" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid meet" aria-label="Presente clicável"><a href="#presente" aria-label="Ir para a fase 7"><polygon points="380,744 651,742 651,1024 385,1024"/></a></svg></div></section>
+<script>
+document.querySelector('#gift a').addEventListener('click',ev=>{ev.preventDefault();if(window.parent!==window)window.parent.postMessage('casa-amarela-presente','*');else location.href='index.html'});
+document.querySelector('#gate').addEventListener('submit',function(ev){ev.preventDefault();if(document.querySelector('#code').value==='042'){document.querySelector('#panel').classList.add('hidden');document.querySelector('#secret').classList.remove('hidden');document.querySelector('#gift').classList.add('active');}else{document.querySelector('#clue').textContent='Senha incorreta.'}});
+</script><script src="ambient.js"></script></body></html>
+
+
+
+
