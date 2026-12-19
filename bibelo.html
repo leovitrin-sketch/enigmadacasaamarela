@@ -7,19 +7,23 @@
 <style>
 html,body{margin:0;width:100%;height:100%;background:#050505;overflow:hidden}
 body{display:grid;place-items:center}
-.simbolo{position:relative;width:min(72vmin,720px);aspect-ratio:1;animation:girar .001481481s linear infinite;will-change:transform}
+.simbolo{position:relative;width:min(72vmin,720px);aspect-ratio:1;animation:girar .05s linear infinite;will-change:transform}
 img{position:absolute;inset:0;display:block;width:100%;height:100%;mix-blend-mode:screen;filter:contrast(1.35);transform:rotate(var(--r));opacity:var(--o)}
 @keyframes girar{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.simbolo{animation-duration:4s}img.rastro{display:none}}
 </style>
 </head>
 <body><div class="simbolo">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-42deg;--o:.12">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-35deg;--o:.14">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-28deg;--o:.16">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-21deg;--o:.18">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-14deg;--o:.20">
-<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-7deg;--o:.23">
-<img src="bibelo-simbolo.jpg" alt="Símbolo circular" style="--r:0deg;--o:.8">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-100deg;--o:.06">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-90deg;--o:.07">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-80deg;--o:.08">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-70deg;--o:.09">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-60deg;--o:.10">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-50deg;--o:.11">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-40deg;--o:.12">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-30deg;--o:.13">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-20deg;--o:.15">
+<img class="rastro" src="bibelo-simbolo.jpg" alt="" style="--r:-10deg;--o:.18">
+<img src="bibelo-simbolo.jpg" alt="Símbolo circular" style="--r:0deg;--o:.7">
 </div></body>
 </html>
