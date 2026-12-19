@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
+<head><script>const segredo=new URLSearchParams(location.search);if(segredo.get("fase")==="9"&&segredo.get("imagem")==="bibelo"){document.documentElement.style.display="none";location.replace("bibelo.html")}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Casa Amarela</title>
 <style>
@@ -27,7 +27,7 @@ const levels=[
 let n=0;
 try{const saved=Number(sessionStorage.getItem('casa-amarela-progress'));if(Number.isInteger(saved)&&saved>=0&&saved<levels.length)n=saved}catch{}
 function saveProgress(){try{sessionStorage.setItem('casa-amarela-progress',String(n))}catch{}}
-function setPhaseUrl(phase,caminho){const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("fase",String(phase));if(caminho)url.searchParams.set("caminho",caminho);try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}
+function setPhaseUrl(phase,caminho){const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("fase",String(phase));if(phase===9)url.searchParams.set("imagem","here");if(caminho)url.searchParams.set("caminho",caminho);try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}
 const routeParams=new URLSearchParams(location.search);
 const requestedPhases=routeParams.getAll('fase');
 const changedPhase=requestedPhases.length>0&&(requestedPhases.length!==1||requestedPhases[0]!==String(n+1));
@@ -59,7 +59,7 @@ function scheduleMorse(){if(!morsePlaying||!audioContext)return;tones=[];const c
 async function startMorse(){if(!levels[n]?.skull)return;try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();if(!morsePlaying){morsePlaying=true;scheduleMorse()}}catch{}}
 document.addEventListener('pointerdown',()=>{if(levels[n]?.skull)startMorse()},{passive:true});
 window.addEventListener('resize',()=>{if(skullLink.classList.contains('active')){skullX=Math.min(skullX,innerWidth-skullLink.offsetWidth);skullY=Math.min(skullY,innerHeight-skullLink.offsetHeight)}});
-function show(){const x=levels[n];document.querySelector(".wrap").classList.toggle("phase9",n===8);if(n!==8)asciiReveal.classList.remove("revealed");if(x.img)img.src='./'+x.img;photoStage.style.display=x.noPhoto?'none':'';img.classList.toggle('phase6',x.img==='cofre-fase6.jpg');img.classList.toggle('phase8',x.img==='laboratorio-fase8.jpg');document.querySelector('#paper-shade').classList.toggle('active',x.img==='cofre-fase6.jpg');document.querySelector('#product-link').classList.toggle('active',!!x.map);document.querySelector('#safe-link').classList.toggle('active',!!x.safe);document.querySelector('#sheet-link').classList.toggle('active',!!x.sheet);skullLink.classList.toggle('active',!!x.skull);f.classList.toggle('hidden',!!x.noPassword);c.textContent=String(n+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0');r.textContent=x.text;r.classList.toggle('hidden',!x.text);a.value='';m.textContent='';if(!x.noPassword)a.focus();if(x.skull){skullX=20;skullY=24;animateSkull();startMorse()}else{stopSkull();stopMorse()}}
+function show(){if(n===8&&!new URLSearchParams(location.search).has("imagem"))setPhaseUrl(9);const x=levels[n];document.querySelector(".wrap").classList.toggle("phase9",n===8);if(n!==8)asciiReveal.classList.remove("revealed");if(x.img)img.src='./'+x.img;photoStage.style.display=x.noPhoto?'none':'';img.classList.toggle('phase6',x.img==='cofre-fase6.jpg');img.classList.toggle('phase8',x.img==='laboratorio-fase8.jpg');document.querySelector('#paper-shade').classList.toggle('active',x.img==='cofre-fase6.jpg');document.querySelector('#product-link').classList.toggle('active',!!x.map);document.querySelector('#safe-link').classList.toggle('active',!!x.safe);document.querySelector('#sheet-link').classList.toggle('active',!!x.sheet);skullLink.classList.toggle('active',!!x.skull);f.classList.toggle('hidden',!!x.noPassword);c.textContent=String(n+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0');r.textContent=x.text;r.classList.toggle('hidden',!x.text);a.value='';m.textContent='';if(!x.noPassword)a.focus();if(x.skull){skullX=20;skullY=24;animateSkull();startMorse()}else{stopSkull();stopMorse()}}
 a.addEventListener('input',()=>{if(n===1)m.textContent=a.value.length?levels[n].wrong:''});
 f.addEventListener('submit',ev=>{ev.preventDefault();const x=levels[n];if(n===1){m.textContent=x.wrong;return}if(!x.alwaysWrong&&a.value.trim()===x.answer){if(n===0){n=1;saveProgress();setPhaseUrl(2,'esquerda');show();return}n++;if(n===levels.length){img.classList.add('hidden');c.classList.add('hidden');r.classList.add('hidden');f.classList.add('hidden');m.classList.add('hidden');e.classList.remove('hidden');e.textContent='A porta cedeu. Do outro lado, nenhuma placa. Só a casa, atrás de você.';return}saveProgress();setPhaseUrl(n+1);show()}else m.textContent=x.wrong});show();
 </script><script src="ambient.js"></script></body></html>
