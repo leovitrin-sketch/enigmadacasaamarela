@@ -1,0 +1,103 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "2"
+        }
+      ],
+      "destination": "/fase-2.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "3"
+        }
+      ],
+      "destination": "/fase-3.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "4"
+        }
+      ],
+      "destination": "/fase-4.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "5"
+        }
+      ],
+      "destination": "/fase-5.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "6"
+        }
+      ],
+      "destination": "/fase-6.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "7"
+        }
+      ],
+      "destination": "/fase-7.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "8"
+        }
+      ],
+      "destination": "/fase-8.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "9"
+        }
+      ],
+      "destination": "/fase-9.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "fase",
+          "value": "10"
+        }
+      ],
+      "destination": "/fase-10.html"
+    }
+  ]
+}
