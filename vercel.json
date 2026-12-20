@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/fase-9.html",
+      "destination": "/aramaico.html",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -93,7 +98,7 @@
           "value": "9"
         }
       ],
-      "destination": "/fase-9.html",
+      "destination": "/aramaico.html",
       "permanent": false
     },
     {
