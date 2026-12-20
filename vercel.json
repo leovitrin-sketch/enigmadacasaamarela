@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/fase-2.html",
+      "destination": "/corredor.html",
+      "permanent": false
+    },
+    {
       "source": "/fase-9.html",
       "destination": "/aramaico.html",
       "permanent": false
@@ -14,7 +19,7 @@
           "value": "2"
         }
       ],
-      "destination": "/fase-2.html",
+      "destination": "/corredor.html",
       "permanent": false
     },
     {
