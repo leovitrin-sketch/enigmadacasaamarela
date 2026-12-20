@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><script>const segredo=new URLSearchParams(location.search);if(segredo.get("fase")==="9"&&segredo.get("imagem")==="dente"){try{if(sessionStorage.getItem("casa-amarela-progress")==="8"){sessionStorage.setItem("casa-amarela-progress","9");document.documentElement.style.display="none";location.replace("fase-10.html?fase=10")}}catch{}}if(segredo.get("fase")==="9"&&["bibelo","dante"].includes(segredo.get("imagem"))){document.documentElement.style.display="none";location.replace(segredo.get("imagem")+".html")}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aramaico</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#000;color:#d8d5d0;font:16px/1.55 Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center}.wrap{width:min(900px,100%);padding:24px 20px 44px;display:flex;flex-direction:column;align-items:center}.photo-stage{position:relative;z-index:1;width:min(100%,760px)}.photo{width:100%;height:auto;display:block;filter:brightness(2)}.photo.phase6{filter:none}#paper-shade{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none}#paper-shade.active{display:block}.photo.phase8{filter:brightness(.62)}#product-link,#safe-link,#sheet-link{position:absolute;inset:0;width:100%;height:100%;display:none}#product-link.active,#safe-link.active,#sheet-link.active{display:block}#skull-link{position:fixed;left:0;top:0;width:clamp(110px,15vw,170px);display:none;z-index:2}#skull-link.active{display:block}#skull-link img{display:block;width:100%;height:auto;filter:none;pointer-events:none}.counter,.riddle,.form,.msg,.ending{position:relative;z-index:3}.counter{width:min(100%,760px);text-align:right;color:#494744;font:11px/1.4 monospace;margin:8px 0 18px}.riddle{width:min(100%,620px);min-height:70px;text-align:center;font-size:clamp(17px,2.8vw,21px);white-space:pre-line}.form{width:min(100%,420px);display:flex;gap:8px;margin-top:16px}input,button{font:16px Georgia,serif;border:1px solid #45413b;background:#080808;color:#ddd;padding:12px}input{min-width:0;flex:1;text-align:center;letter-spacing:.12em}button{cursor:pointer}button:hover{border-color:#aaa}.msg{height:25px;margin-top:11px;text-align:center;color:#888;font-style:italic}.ending{color:#b6b0a4;text-align:center;margin-top:24px}.hidden{display:none}@media(max-width:600px){.wrap{padding:16px 14px 32px}.photo{height:auto;max-width:100%}.form{margin-top:12px}}
+.wrap.phase9{width:100%;padding:24px 20px 44px;align-items:center}
+.ascii-reveal{display:none;position:absolute;top:0;right:calc(100% + 12px);width:clamp(76px,17vw,220px);height:auto;overflow:visible;pointer-events:auto;user-select:text;-webkit-user-select:text;cursor:text}
+.phase9 .photo-stage{width:min(56vw,760px);display:block}.phase9 .ascii-reveal{display:block;position:absolute;top:0;right:calc(100% + 12px);width:calc((100vw - min(56vw,760px))/2 - 32px);transform:none}
+.ascii-reveal pre{margin:0;color:#000;font:clamp(20px,2.15vw,34px)/1.15 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.ascii-reveal pre::selection{background:#316ac5;color:#fff}@media(max-width:700px){.wrap.phase9{padding:16px 14px 32px}.phase9 .photo-stage{width:min(100%,760px);display:block}.phase9 .ascii-reveal{position:static;transform:none;width:100%;margin-top:12px}.ascii-reveal pre{font-size:21px}}.counter{display:none}.paper-note{display:none}.phase9 .paper-note{position:absolute;display:grid;place-items:center;left:3.7%;top:7.1%;width:21.5%;height:38%;clip-path:polygon(0 4%,92% 0,100% 98%,8% 100%);background:linear-gradient(115deg,#514638,#393229);color:#17130e;text-align:center;font:clamp(9px,1.45vw,22px)/1.22 Georgia,serif;pointer-events:none;z-index:2}.paper-note span{transform:rotate(-3deg)}.photo.phase9-photo{filter:none;width:100%;height:auto;display:block;aspect-ratio:1904/1380;object-fit:contain;background:#000}.phase9 .photo-stage>svg{display:none!important}</style></head>
+<body><main class="wrap"><div class="photo-stage"><img id="photo" class="photo" alt="Fotografia escura de um cômodo"><div class="paper-note" aria-hidden="true"><span>Do not enter<br>"burro" as the<br>password.</span></div><svg id="paper-shade" viewBox="0 0 1184 854" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="477,626 560,418 805,425 819,647" fill="#000" fill-opacity=".30"></polygon></svg><svg id="product-link" viewBox="0 0 1184 838" preserveAspectRatio="xMidYMid meet" aria-label="Produto Bauducco clicável"><a href="naoclique.html" target="_blank" rel="noopener"><polygon points="567,214 803,229 803,476 567,468" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg><svg id="safe-link" viewBox="0 0 1184 854" preserveAspectRatio="xMidYMid meet" aria-label="Cofre clicável"><a href="cofre.html"><polygon points="731,96 1101,96 1136,125 1136,485 1108,508 731,508" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg><svg id="sheet-link" viewBox="0 0 1145 864" preserveAspectRatio="xMidYMid meet" aria-label="Folha clicável"><a href="./asenhaestanocaderno.rar" download="asenhaestanocaderno.rar"><polygon points="665,526 1062,528 1128,837 638,804" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg></div><div id="counter" class="counter"></div><div id="riddle" class="riddle"></div><form id="form" class="form"><input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Senha em letras minúsculas"><button>tentar</button></form><div id="msg" class="msg" aria-live="polite"></div><div id="ending" class="ending hidden"></div></main><a id="skull-link" href="https://es.wikipedia.org/wiki/Rosacruz" target="_blank" rel="noopener" aria-label="Abrir Wikipédia sobre Rosacrucianismo"><img src="./caveira.png" alt="Caveira flutuante"></a>
+<!-- MORAL -->
+<script src="fase9-foto.js"></script>
+<script>
+const levels=[
+{img:'porta.jpg',text:'esaf ariemirp a sanepa é ,ODICNEVNOC euqif oãN',answer:'convencido',wrong:'você é burro'},
+{img:'corredor.jpg',text:'vá para a direita.',answer:'',wrong:'será que precisa escrever aqui?'},
+{img:'sala.jpg',text:'sim, transformei bytes em um alfabeto seguro de 64 caracteres',answer:'zodiaco',wrong:'别偷懒了，去查一查'},
+{img:'converta.jpg',text:'sim, apenas isso',answer:'fruta',wrong:'se vira'},
+{img:'cozinha-fase5.jpg',map:true,text:'o chão sempre é a resposta',answer:'help',wrong:'obedeça'},
+{img:'cofre-fase6.jpg',safe:true,alwaysWrong:true,text:'',answer:'',wrong:'será que precisa escrever aqui?' },
+{img:'biblioteca-fase7.jpg',sheet:true,skull:true,text:'Ouça até o fim.',answer:'grinch',wrong:'a acústica deixará tudo claro'},
+{img:'laboratorio-fase8.jpg',text:'não oferece rotação ou deslocamento, sendo uma correspondência fixa, como a cifra atbash.',answer:'1834',wrong:'posicione'},
+{img:'here.jpg',text:'HAHAHAHA um poeta, escritor e político está no mesmo lugar que o bibelo, chega a ser irônico né?',answer:'',alwaysWrong:true,wrong:'A bio é só fumaça. A ordem está na lista de quem segue.'},
+{img:'saida.jpg',text:'A mesma porta. O último aviso diz que você já sabe a resposta. Ele fabricou uma senha. Você vai acreditar?',answer:'saida',wrong:'A porta não abriu. Talvez a resposta ainda seja dele.'}
+];
+let n=0;
+try{const saved=Number(sessionStorage.getItem('casa-amarela-progress'));if(Number.isInteger(saved)&&saved>=0&&saved<levels.length)n=saved}catch{}
+function saveProgress(){try{sessionStorage.setItem('casa-amarela-progress',String(n))}catch{}}
+function phaseFile(phase){return phase===1?'index.html':'fase-'+phase+'.html'}
+function setPhaseUrl(phase,caminho){const url=new URL(phaseFile(phase),location.href);url.searchParams.set("fase",String(phase));if(phase===9)url.searchParams.set("imagem","here");if(caminho)url.searchParams.set("caminho",caminho);if(url.pathname===location.pathname){try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}else location.replace(url.href)}
+const routeParams=new URLSearchParams(location.search);
+const requestedPhases=routeParams.getAll('fase');
+const changedPhase=requestedPhases.length>0&&(requestedPhases.length!==1||requestedPhases[0]!==String(n+1));
+if(changedPhase) location.replace('nao-tente.html');
+else if((location.pathname.split('/').pop()||'index.html')!==phaseFile(n+1)){setPhaseUrl(n+1,n===1?'esquerda':undefined)}
+else if(n===1){
+  if(routeParams.get('caminho')==='direita'){n=2;saveProgress();setPhaseUrl(3)}
+  else if(routeParams.get('caminho')!=='esquerda') setPhaseUrl(2,'esquerda');
+}
+const img=document.querySelector('#photo'),r=document.querySelector('#riddle'),c=document.querySelector('#counter'),f=document.querySelector('#form'),a=document.querySelector('#answer'),m=document.querySelector('#msg'),e=document.querySelector('#ending'),photoStage=document.querySelector('.photo-stage'),skullLink=document.querySelector('#skull-link');
+const safeDialog=document.createElement('dialog');
+safeDialog.style.cssText='width:min(760px,96vw);height:min(850px,94vh);padding:8px;background:#111;border:1px solid #555';
+safeDialog.innerHTML='<button type="button" aria-label="Fechar cofre">fechar</button><iframe title="Cofre" style="display:block;width:100%;height:calc(100% - 48px);border:0"></iframe>';
+document.body.append(safeDialog);
+const safeFrame=safeDialog.querySelector('iframe');
+safeDialog.querySelector('button').addEventListener('click',()=>safeDialog.close());
+safeDialog.addEventListener('close',()=>{safeFrame.src='about:blank'});
+document.querySelector('#safe-link a').addEventListener('click',ev=>{ev.preventDefault();if(n!==5)return;safeFrame.src='cofre.html';safeDialog.showModal()});
+window.addEventListener('message',ev=>{if(ev.source===safeFrame.contentWindow&&ev.data==='casa-amarela-presente'&&n===5){n=6;saveProgress();safeDialog.close();setPhaseUrl(7);show()}});
+const asciiReveal=document.createElement('div');
+asciiReveal.className='ascii-reveal';
+const asciiText=document.createElement('pre');asciiText.textContent='pode ser escrito uma única vez e executado em diversas máquinas de usuários finais diferentes (cada uma com seu próprio compilador ou interpretador localizado), ao contrário de um arquivo de código executável que geralmente funciona apenas em máquinas quase idênticas - AH É, APOSTO QUE CADA FASE ESCONDE UM PEDAÇO DIFERENTE';asciiReveal.append(asciiText);photoStage.append(asciiReveal);let skullX=22,skullY=28,skullVX=3.1,skullVY=2.3,skullRaf=0,audioContext=null,morseTimer=0,morsePlaying=false,tones=[];
+function animateSkull(){if(!skullLink.classList.contains('active'))return;const maxX=Math.max(0,innerWidth-skullLink.offsetWidth),maxY=Math.max(0,innerHeight-skullLink.offsetHeight);skullX+=skullVX;skullY+=skullVY;if(skullX<=0||skullX>=maxX){skullX=Math.max(0,Math.min(maxX,skullX));skullVX*=-1}if(skullY<=0||skullY>=maxY){skullY=Math.max(0,Math.min(maxY,skullY));skullVY*=-1}skullLink.style.transform='translate('+skullX+'px,'+skullY+'px)';skullRaf=requestAnimationFrame(animateSkull)}
+function stopSkull(){cancelAnimationFrame(skullRaf);skullLink.classList.remove('active');skullLink.style.transform=''}
+function stopMorse(){morsePlaying=false;clearTimeout(morseTimer);for(const tone of tones){try{tone.stop()}catch{}}tones=[]}
+function playTone(at,duration){const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=680;gain.gain.setValueAtTime(0.0001,at);gain.gain.linearRampToValueAtTime(0.10,at+0.008);gain.gain.setValueAtTime(0.10,Math.max(at+0.009,at+duration-0.012));gain.gain.linearRampToValueAtTime(0.0001,at+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start(at);osc.stop(at+duration+0.015);tones.push(osc)}
+function scheduleMorse(){if(!morsePlaying||!audioContext)return;tones=[];const code={a:'.-',e:'.',f:'..-.',g:'--.',i:'..',n:'-.',o:'---',r:'.-.',s:'...',t:'-'};let t=audioContext.currentTime+0.06;const unit=0.14;for(const ch of 'esteganografia'){for(const symbol of code[ch].trim()){const d=unit*(symbol==='.'?1:3);playTone(t,d);t+=d+unit}t+=2*unit}morseTimer=setTimeout(scheduleMorse,Math.max(100,(t-audioContext.currentTime+0.8)*1000))}
+async function startMorse(){if(!levels[n]?.skull)return;try{if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();if(!morsePlaying){morsePlaying=true;scheduleMorse()}}catch{}}
+document.addEventListener('pointerdown',()=>{if(levels[n]?.skull)startMorse()},{passive:true});
+window.addEventListener('resize',()=>{if(skullLink.classList.contains('active')){skullX=Math.min(skullX,innerWidth-skullLink.offsetWidth);skullY=Math.min(skullY,innerHeight-skullLink.offsetHeight)}});
+function show(){if(n===8&&!new URLSearchParams(location.search).has("imagem"))setPhaseUrl(9);const x=levels[n];document.querySelector(".wrap").classList.toggle("phase9",n===8);if(n===8){img.src=window.fase9Foto;img.classList.add('phase9-photo')}else{img.classList.remove('phase9-photo');if(x.img)img.src='./'+x.img;}photoStage.style.display=x.noPhoto?'none':'';img.classList.toggle('phase6',x.img==='cofre-fase6.jpg');img.classList.toggle('phase8',x.img==='laboratorio-fase8.jpg');document.querySelector('#paper-shade').classList.toggle('active',x.img==='cofre-fase6.jpg');document.querySelector('#product-link').classList.toggle('active',!!x.map);document.querySelector('#safe-link').classList.toggle('active',!!x.safe);document.querySelector('#sheet-link').classList.toggle('active',!!x.sheet);skullLink.classList.toggle('active',!!x.skull);f.classList.toggle('hidden',!!x.noPassword);c.textContent=String(n+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0');r.textContent=x.text;r.classList.toggle('hidden',!x.text);a.value='';m.textContent='';if(n===8)window.scrollTo(0,0);if(!x.noPassword)a.focus({preventScroll:true});if(x.skull){skullX=20;skullY=24;animateSkull();startMorse()}else{stopSkull();stopMorse()}}
+a.addEventListener('input',()=>{if(n===1)m.textContent=a.value.length?levels[n].wrong:''});
+f.addEventListener('submit',ev=>{ev.preventDefault();const x=levels[n];const digitado=a.value.trim().toLowerCase();if(digitado==='burro'){m.textContent='KKKKKK';return}if(digitado==='bibelo'){m.textContent='KKKKKKK';return}if(n===8&&digitado==='dante'){m.textContent='aqui não né';return}if(n===8){m.textContent='vasculha o perfil seu preguiçoso';return}if(n===1){m.textContent=x.wrong;return}if(!x.alwaysWrong&&a.value.trim()===x.answer){if(n===0){n=1;saveProgress();setPhaseUrl(2,'esquerda');show();return}n++;if(n===levels.length){img.classList.add('hidden');c.classList.add('hidden');r.classList.add('hidden');f.classList.add('hidden');m.classList.add('hidden');e.classList.remove('hidden');e.textContent='A porta cedeu. Do outro lado, nenhuma placa. Só a casa, atrás de você.';return}saveProgress();setPhaseUrl(n+1);show()}else m.textContent=x.wrong});show();
+</script><script src="ambient.js"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
