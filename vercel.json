@@ -10,8 +10,7 @@
         }
       ],
       "destination": "/fase-2.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -23,8 +22,7 @@
         }
       ],
       "destination": "/fase-3.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -36,8 +34,7 @@
         }
       ],
       "destination": "/fase-4.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -49,8 +46,7 @@
         }
       ],
       "destination": "/fase-5.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -62,8 +58,7 @@
         }
       ],
       "destination": "/fase-6.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -75,8 +70,7 @@
         }
       ],
       "destination": "/fase-7.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -88,8 +82,7 @@
         }
       ],
       "destination": "/fase-8.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -101,8 +94,7 @@
         }
       ],
       "destination": "/fase-9.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     },
     {
       "source": "/",
@@ -114,8 +106,7 @@
         }
       ],
       "destination": "/fase-10.html",
-      "permanent": false,
-      "preserveQueryParams": true
+      "permanent": false
     }
   ]
 }
