@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Casa Amarela</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#d8d5d0;font:16px/1.55 Georgia,"Times New Roman",serif;min-height:100vh;display:flex;justify-content:center}.wrap{width:min(900px,100%);padding:24px 20px 44px;display:flex;flex-direction:column;align-items:center}.photo{display:block;max-width:100%;max-height:70vh;object-fit:contain}.riddle{margin:16px 0;text-align:center}.form{display:flex;gap:8px;justify-content:center;width:100%}input,button{background:#090909;color:#ddd;border:1px solid #494949;padding:9px 14px;font:inherit}input{width:min(340px,65%)}button{cursor:pointer}.msg{margin-top:12px;text-align:center;color:#aaa;min-height:1.5em}
+</style></head><body><main class="wrap"><img class="photo" src="./corredor.jpg" alt="Fotografia do corredor"><div class="riddle">vá para a direita.</div><form class="form" id="form"><input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Senha em letras minúsculas"><button>tentar</button></form><div id="msg" class="msg" aria-live="polite"></div></main>
+<!-- QUENTE DO INFERNO -->
+<script>
+const url=new URL(location.href);
+if(!url.searchParams.has('caminho')){url.searchParams.set('caminho','esquerda');history.replaceState(null,'',url)}
+if(url.searchParams.get('caminho')==='direita'){
+ try{sessionStorage.setItem('casa-amarela-progress','2')}catch{}
+ location.replace('fase-3.html?fase=3');
+}
+const answer=document.querySelector('#answer'),msg=document.querySelector('#msg');
+answer.addEventListener('input',()=>{msg.textContent=answer.value.length?'será que precisa escrever aqui?':''});
+document.querySelector('#form').addEventListener('submit',e=>{e.preventDefault();msg.textContent='será que precisa escrever aqui?'});
+</script><script src="./ambient.js"></script></body></html>
