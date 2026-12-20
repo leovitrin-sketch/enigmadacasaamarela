@@ -62,7 +62,21 @@ window.addEventListener('resize',()=>{if(skullLink.classList.contains('active'))
 function show(){if(n===8&&!new URLSearchParams(location.search).has("imagem"))setPhaseUrl(9);const x=levels[n];document.querySelector(".wrap").classList.toggle("phase9",n===8);if(x.img)img.src='./'+x.img;photoStage.style.display=x.noPhoto?'none':'';img.classList.toggle('phase6',x.img==='cofre-fase6.jpg');img.classList.toggle('phase8',x.img==='laboratorio-fase8.jpg');document.querySelector('#paper-shade').classList.toggle('active',x.img==='cofre-fase6.jpg');document.querySelector('#product-link').classList.toggle('active',!!x.map);document.querySelector('#safe-link').classList.toggle('active',!!x.safe);document.querySelector('#sheet-link').classList.toggle('active',!!x.sheet);skullLink.classList.toggle('active',!!x.skull);f.classList.toggle('hidden',!!x.noPassword);c.textContent=String(n+1).padStart(2,'0')+' / '+String(levels.length).padStart(2,'0');r.textContent=x.text;r.classList.toggle('hidden',!x.text);a.value='';m.textContent='';if(n===8)window.scrollTo(0,0);if(!x.noPassword)a.focus({preventScroll:true});if(x.skull){skullX=20;skullY=24;animateSkull();startMorse()}else{stopSkull();stopMorse()}}
 a.addEventListener('input',()=>{if(n===1)m.textContent=a.value.length?levels[n].wrong:''});
 f.addEventListener('submit',ev=>{ev.preventDefault();const x=levels[n];const digitado=a.value.trim().toLowerCase();if(digitado==='burro'){m.textContent='KKKKKK';return}if(digitado==='bibelo'){m.textContent='KKKKKKK';return}if(n===8&&digitado==='dante'){m.textContent='aqui não né';return}if(n===8){m.textContent='vasculha o perfil seu preguiçoso';return}if(n===1){m.textContent=x.wrong;return}if(!x.alwaysWrong&&a.value.trim()===x.answer){if(n===0){n=1;saveProgress();setPhaseUrl(2,'esquerda');show();return}n++;if(n===levels.length){img.classList.add('hidden');c.classList.add('hidden');r.classList.add('hidden');f.classList.add('hidden');m.classList.add('hidden');e.classList.remove('hidden');e.textContent='A porta cedeu. Do outro lado, nenhuma placa. Só a casa, atrás de você.';return}saveProgress();setPhaseUrl(n+1);show()}else m.textContent=x.wrong});show();
-</script><script src="ambient.js"></script></body></html>
+</script><script src="ambient.js"></script><script>
+(function(){
+ const url=new URL(location.href), word=url.searchParams.get('final');
+ if(!word){url.searchParams.set('final','one');history.replaceState(null,'',url);return}
+ if(!['two','three','four','five','six','seven'].includes(word))return;
+ document.querySelectorAll('audio,video').forEach(m=>m.pause());
+ document.body.replaceChildren();
+ document.body.style.cssText='margin:0;min-height:100vh;display:grid;place-items:center;background:#000';
+ const picture=document.createElement('img');
+ picture.alt='';picture.style.cssText='display:block;max-width:100vw;max-height:100vh;object-fit:contain';
+ document.body.append(picture);
+ const script=document.createElement('script');script.src='final-'+word+'.js';
+ script.onload=()=>{picture.src=window.finalMedia};document.head.append(script);
+})();
+</script></body></html>
 
 
 
