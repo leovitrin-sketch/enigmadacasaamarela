@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><script>const segredo=new URLSearchParams(location.search);if(segredo.get("fase")==="9"&&segredo.get("imagem")==="bibelo"){document.documentElement.style.display="none";location.replace("bibelo.html")}</script>
+<head><script>const segredo=new URLSearchParams(location.search);if(segredo.get("fase")==="9"&&["bibelo","dante"].includes(segredo.get("imagem"))){document.documentElement.style.display="none";location.replace(segredo.get("imagem")+".html")}</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Casa Amarela</title>
 <style>
