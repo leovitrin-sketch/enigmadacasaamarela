@@ -1,5 +1,5 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/",
       "has": [
@@ -9,7 +9,9 @@
           "value": "2"
         }
       ],
-      "destination": "/fase-2.html"
+      "destination": "/fase-2.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -20,7 +22,9 @@
           "value": "3"
         }
       ],
-      "destination": "/fase-3.html"
+      "destination": "/fase-3.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -31,7 +35,9 @@
           "value": "4"
         }
       ],
-      "destination": "/fase-4.html"
+      "destination": "/fase-4.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -42,7 +48,9 @@
           "value": "5"
         }
       ],
-      "destination": "/fase-5.html"
+      "destination": "/fase-5.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -53,7 +61,9 @@
           "value": "6"
         }
       ],
-      "destination": "/fase-6.html"
+      "destination": "/fase-6.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -64,7 +74,9 @@
           "value": "7"
         }
       ],
-      "destination": "/fase-7.html"
+      "destination": "/fase-7.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -75,7 +87,9 @@
           "value": "8"
         }
       ],
-      "destination": "/fase-8.html"
+      "destination": "/fase-8.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -86,7 +100,9 @@
           "value": "9"
         }
       ],
-      "destination": "/fase-9.html"
+      "destination": "/fase-9.html",
+      "permanent": false,
+      "preserveQueryParams": true
     },
     {
       "source": "/",
@@ -97,7 +113,9 @@
           "value": "10"
         }
       ],
-      "destination": "/fase-10.html"
+      "destination": "/fase-10.html",
+      "permanent": false,
+      "preserveQueryParams": true
     }
   ]
 }
