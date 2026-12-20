@@ -8,17 +8,14 @@
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;background:#000}
 body{min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Arial,Helvetica,sans-serif}
-h1{margin:0;text-align:center;color:#fff;font-size:min(21vw,45vh);font-weight:900;line-height:.9;letter-spacing:-.065em;user-select:none}
+h1{margin:0;text-align:center;color:#000;font-size:min(21vw,45vh);font-weight:900;line-height:.9;letter-spacing:-.065em;user-select:text;cursor:text}
 .ponto{position:fixed;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);pointer-events:none;z-index:2}
-.mensagem{position:absolute;left:12px;top:12px;width:min(23vw,320px);margin:0;color:#000;font:clamp(14px,1.5vw,25px)/1.2 Georgia,serif;overflow-wrap:anywhere;z-index:1;user-select:text}
-.mensagem::selection{background:#316ac5;color:#fff}
-@media(max-width:600px){.mensagem{width:35vw;font-size:12px}}
+h1::selection{background:#316ac5;color:#fff}
 </style>
 </head>
 <body>
 <h1>CODIGO<br>FONTE</h1>
 <div class="ponto" aria-hidden="true"></div>
-<p class="mensagem">pode ser escrito uma única vez e executado em diversas máquinas de usuários finais diferentes (cada uma com seu próprio compilador ou interpretador localizado), ao contrário de um arquivo de código executável que geralmente funciona apenas em máquinas quase idênticas - AH É, APOSTO QUE CADA FASE ESCONDE UM PEDAÇO DIFERENTE</p>
 <!-- PARTE DO CORPO -->
 </body>
 </html>
