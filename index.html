@@ -11,18 +11,7 @@
 .ascii-reveal pre{margin:0;color:#000;font:clamp(20px,2.15vw,34px)/1.15 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .ascii-reveal pre::selection{background:#316ac5;color:#fff}@media(max-width:700px){.wrap.phase9{padding:16px 14px 32px}.phase9 .photo-stage{width:min(100%,760px);display:block}.phase9 .ascii-reveal{position:static;transform:none;width:100%;margin-top:12px}.ascii-reveal pre{font-size:21px}}.counter{display:none}</style></head>
 <body><main class="wrap"><div class="photo-stage"><img id="photo" class="photo" alt="Fotografia escura de um cômodo"><svg id="paper-shade" viewBox="0 0 1184 854" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polygon points="477,626 560,418 805,425 819,647" fill="#000" fill-opacity=".30"></polygon></svg><svg id="product-link" viewBox="0 0 1184 838" preserveAspectRatio="xMidYMid meet" aria-label="Produto Bauducco clicável"><a href="naoclique.html" target="_blank" rel="noopener"><polygon points="567,214 803,229 803,476 567,468" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg><svg id="safe-link" viewBox="0 0 1184 854" preserveAspectRatio="xMidYMid meet" aria-label="Cofre clicável"><a href="cofre.html"><polygon points="731,96 1101,96 1136,125 1136,485 1108,508 731,508" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg><svg id="sheet-link" viewBox="0 0 1145 864" preserveAspectRatio="xMidYMid meet" aria-label="Folha clicável"><a href="./asenhaestanocaderno.rar" download="asenhaestanocaderno.rar"><polygon points="665,526 1062,528 1128,837 638,804" fill="#fff" fill-opacity="0" pointer-events="all" style="cursor:pointer"></polygon></a></svg></div><div id="counter" class="counter"></div><div id="riddle" class="riddle"></div><form id="form" class="form"><input id="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Senha em letras minúsculas"><button>tentar</button></form><div id="msg" class="msg" aria-live="polite"></div><div id="ending" class="ending hidden"></div></main><a id="skull-link" href="https://es.wikipedia.org/wiki/Rosacruz" target="_blank" rel="noopener" aria-label="Abrir Wikipédia sobre Rosacrucianismo"><img src="./caveira.png" alt="Caveira flutuante"></a>
-<div hidden id="fragmentos">
-<span hidden style="color:red" data-fase="1">O lugar</span>
-<span hidden style="color:red" data-fase="2">mais quente</span>
-<span hidden style="color:red" data-fase="3">do inferno</span>
-<span hidden style="color:red" data-fase="4">está reservado</span>
-<span hidden style="color:red" data-fase="5">àqueles que</span>
-<span hidden style="color:red" data-fase="6">escolhem</span>
-<span hidden style="color:red" data-fase="7">a neutralidade</span>
-<span hidden style="color:red" data-fase="8">em tempo</span>
-<span hidden style="color:red" data-fase="9">de crise</span>
-<span hidden style="color:red" data-fase="10">moral</span>
-</div>
+<span hidden style="color:#ff3030" data-fase="1">O lugar</span>
 <script>
 const levels=[
 {img:'porta.jpg',text:'esaf ariemirp a sanepa é ,ODICNEVNOC euqif oãN',answer:'convencido',wrong:'você é burro'},
@@ -39,14 +28,16 @@ const levels=[
 let n=0;
 try{const saved=Number(sessionStorage.getItem('casa-amarela-progress'));if(Number.isInteger(saved)&&saved>=0&&saved<levels.length)n=saved}catch{}
 function saveProgress(){try{sessionStorage.setItem('casa-amarela-progress',String(n))}catch{}}
-function setPhaseUrl(phase,caminho){const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("fase",String(phase));if(phase===9)url.searchParams.set("imagem","here");if(caminho)url.searchParams.set("caminho",caminho);try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}
+function phaseFile(phase){return phase===1?'index.html':'fase-'+phase+'.html'}
+function setPhaseUrl(phase,caminho){const url=new URL(phaseFile(phase),location.href);url.searchParams.set("fase",String(phase));if(phase===9)url.searchParams.set("imagem","here");if(caminho)url.searchParams.set("caminho",caminho);if(url.pathname===location.pathname){try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}else location.replace(url.href)}
 const routeParams=new URLSearchParams(location.search);
 const requestedPhases=routeParams.getAll('fase');
 const changedPhase=requestedPhases.length>0&&(requestedPhases.length!==1||requestedPhases[0]!==String(n+1));
 if(changedPhase) location.replace('nao-tente.html');
+else if((location.pathname.split('/').pop()||'index.html')!==phaseFile(n+1)){setPhaseUrl(n+1,n===1?'esquerda':undefined)}
 else if(n===1){
   if(routeParams.get('caminho')==='direita'){n=2;saveProgress();setPhaseUrl(3)}
-  else if(routeParams.get('caminho')!=='esquerda') location.replace('index.html?fase=2&caminho=esquerda');
+  else if(routeParams.get('caminho')!=='esquerda') setPhaseUrl(2,'esquerda');
 }
 const img=document.querySelector('#photo'),r=document.querySelector('#riddle'),c=document.querySelector('#counter'),f=document.querySelector('#form'),a=document.querySelector('#answer'),m=document.querySelector('#msg'),e=document.querySelector('#ending'),photoStage=document.querySelector('.photo-stage'),skullLink=document.querySelector('#skull-link');
 const safeDialog=document.createElement('dialog');
