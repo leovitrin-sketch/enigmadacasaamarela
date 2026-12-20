@@ -29,7 +29,7 @@ const levels=[
 let n=0;
 try{const saved=Number(sessionStorage.getItem('casa-amarela-progress'));if(Number.isInteger(saved)&&saved>=0&&saved<levels.length)n=saved}catch{}
 function saveProgress(){try{sessionStorage.setItem('casa-amarela-progress',String(n))}catch{}}
-function phaseFile(phase){return phase===1?'index.html':'fase-'+phase+'.html'}
+function phaseFile(phase){return phase===1?'index.html':phase===9?'aramaico.html':'fase-'+phase+'.html'}
 function setPhaseUrl(phase,caminho){const url=new URL(phaseFile(phase),location.href);url.searchParams.set("fase",String(phase));if(phase===9)url.searchParams.set("imagem","here");if(caminho)url.searchParams.set("caminho",caminho);if(url.pathname===location.pathname){try{history.replaceState(null,"",url.href)}catch{location.replace(url.href)}}else location.replace(url.href)}
 const routeParams=new URLSearchParams(location.search);
 const requestedPhases=routeParams.getAll('fase');
