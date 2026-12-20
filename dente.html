@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Casa Amarela</title>
+<style>html,body{margin:0;background:#000;color:#ddd;font:16px Georgia,serif}</style>
+<script>
+try {
+  const progresso = sessionStorage.getItem("casa-amarela-progress");
+  if (progresso === "8" || progresso === "9") {
+    sessionStorage.setItem("casa-amarela-progress", "9");
+    location.replace("fase-10.html?fase=10");
+  } else {
+    location.replace("nao-tente.html");
+  }
+} catch {
+  location.replace("nao-tente.html");
+}
+</script>
+</head>
+<body></body>
+</html>
