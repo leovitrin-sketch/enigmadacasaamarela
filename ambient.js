@@ -1,7 +1,7 @@
 (() => {
   // The game page owns the soundtrack while the safe is displayed in an iframe.
   if (window.self !== window.top) return;
-  const music = new Audio('./sombra.wav');
+  const music = new Audio('./sombra.wav?v=2');
   music.loop = true;
   music.volume = 0.45;
   music.preload = 'auto';
