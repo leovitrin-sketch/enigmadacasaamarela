@@ -9,7 +9,7 @@
 .ascii-reveal{display:none;position:absolute;top:0;right:calc(100% + 12px);width:clamp(76px,17vw,220px);height:auto;overflow:visible;pointer-events:auto;user-select:text;-webkit-user-select:text;cursor:text}
 .phase9 .photo-stage{width:min(56vw,760px);display:block}.phase9 .ascii-reveal{display:block;position:absolute;top:0;right:calc(100% + 12px);width:calc((100vw - min(56vw,760px))/2 - 32px);transform:none}
 .ascii-reveal pre{margin:0;color:#000;font:clamp(20px,2.15vw,34px)/1.15 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.ascii-reveal pre::selection{background:#316ac5;color:#fff}@media(max-width:700px){.wrap.phase9{padding:16px 14px 32px}.phase9 .photo-stage{width:min(100%,760px);display:block}.phase9 .ascii-reveal{position:static;transform:none;width:100%;margin-top:12px}.ascii-reveal pre{font-size:21px}}.counter{display:none}.phase10-reveal{position:fixed;left:12px;top:clamp(12px,8vh,80px);width:clamp(110px,calc((100vw - 800px)/2 - 24px),300px);z-index:4;margin:0;color:transparent;-webkit-text-fill-color:transparent;font:bold clamp(18px,min(3vw,5vh),44px)/1.12 Georgia,serif;user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere}
+.ascii-reveal pre::selection{background:#316ac5;color:#fff}@media(max-width:700px){.wrap.phase9{padding:16px 14px 32px}.phase9 .photo-stage{width:min(100%,760px);display:block}.phase9 .ascii-reveal{position:static;transform:none;width:100%;margin-top:12px}.ascii-reveal pre{font-size:21px}}.counter{display:none}.phase10-reveal{white-space:pre-line;position:fixed;left:12px;top:clamp(12px,8vh,80px);width:clamp(110px,calc((100vw - 800px)/2 - 24px),300px);z-index:4;margin:0;color:transparent;-webkit-text-fill-color:transparent;font:bold clamp(18px,min(3vw,5vh),44px)/1.12 Georgia,serif;user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere}
 .phase10-reveal[hidden]{display:none}
 .phase10-reveal::selection{background:#316ac5;color:white;-webkit-text-fill-color:white}
 @media(max-width:800px){.phase10-reveal{left:8px;top:12px;width:36vw;font-size:clamp(16px,4.5vw,26px)}}
@@ -54,7 +54,7 @@ document.querySelector('#safe-link a').addEventListener('click',ev=>{ev.preventD
 window.addEventListener('message',ev=>{if(ev.source===safeFrame.contentWindow&&ev.data==='casa-amarela-presente'&&n===5){n=6;saveProgress();safeDialog.close();setPhaseUrl(7);show()}});
 const phase10Reveal=document.createElement('div');
 phase10Reveal.className='phase10-reveal';phase10Reveal.hidden=true;
-phase10Reveal.textContent='a chave sempre foi o centro da estrela das fadas';
+phase10Reveal.textContent="the key was always the center of the fairy star\nthe key was always the center of the fairy star\nthe key was always the center of the fairy star";
 document.body.append(phase10Reveal);
 const asciiReveal=document.createElement('div');
 asciiReveal.className='ascii-reveal';
