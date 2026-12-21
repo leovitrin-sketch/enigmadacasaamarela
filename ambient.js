@@ -3,7 +3,7 @@
   if (window.self !== window.top) return;
   const music = new Audio('./sombra.wav?v=2');
   music.loop = true;
-  music.volume = 0.45;
+  music.volume = 0.50;
   music.preload = 'auto';
   let restored = false; let callPlaying = false;
   function restorePosition() {
